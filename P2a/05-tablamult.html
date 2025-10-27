@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla de Multiplicar</title>
+</head>
+<body>
+  <script>
+    // Solicitamos un número
+    let numero = prompt("Introduce un número para ver su tabla de multiplicar:");
+    numero = Number(numero);
+
+    // Validamos número
+    if (!isNaN(numero) && numero >= 0) {
+      // Mostramos tabla en consola
+      for (let i = 1; i <= 10; i++) {
+        console.log(`${numero} x ${i} = ${numero * i}`);
+      }
+    } else {
+      console.warn("Debes introducir un número mayor o igual a 0.");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta Personalizada</title>
+</head>
+<body>
+  <script>
+    // Pedimos y limpiamos datos
+    const nombre = prompt("Introduce tu nombre:").trim();
+    const curso = prompt("Introduce el nombre del curso:").trim();
+    const localidad = prompt("Introduce la localidad:").trim();
+    const fechaInicio = prompt("Introduce la fecha de inicio:").trim();
+    const fechaFin = prompt("Introduce la fecha de fin:").trim();
+
+    // Creamos la carta
+    const carta = `
+      <p>Estimado ${nombre},</p>
+      <p>Bienvenido al curso de ${curso} que se celebrará en la localidad de ${localidad} entre las fechas ${fechaInicio} y ${fechaFin}. Espero que el curso se desarrolle según sus expectativas. Estaremos encantados de atenderle.</p>
+      <p>Atentamente,</p>
+      <p>La dirección.</p>
+    `;
+
+    // Mostramos la carta
+    document.body.innerHTML = carta;
+  </script>
+</body>
+</html>

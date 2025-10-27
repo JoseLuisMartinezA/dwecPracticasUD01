@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Número Par o Impar</title>
+</head>
+<body>
+  <script>
+    // Pedimos un número al usuario
+    let numero = prompt("Introduce un número:");
+
+    // Convertimos la entrada a número
+    numero = Number(numero);
+
+    // Comprobamos si es un número válido
+    if (!isNaN(numero)) {
+      if (numero % 2 === 0) {
+        console.log("El número es par.");
+      } else {
+        console.log("El número es impar.");
+      }
+    } else {
+      console.log("No has introducido un número válido.");
+    }
+  </script>
+</body>
+</html>

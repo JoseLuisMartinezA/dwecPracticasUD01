@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicios Arrays y Math</title>
+</head>
+<body>
+  <h1>Ejercicios con Arrays y Math</h1>
+  <script>
+    // 1. Crear array sin inicializar
+    let Numeros = new Array(10);
+
+    // 2. Inicializar con números aleatorios entre 0 y 1000, redondeados a 2 decimales
+    for (let i = 0; i < Numeros.length; i++) {
+      Numeros[i] = +(Math.random() * 1000).toFixed(2);
+    }
+
+    // 3. Imprimir todos los elementos del array usando estructura de control
+    console.log("Array original:");
+    for (let i = 0; i < Numeros.length; i++) {
+      console.log(`Numeros[${i}] = ${Numeros[i]}`);
+    }
+
+    // 4. Encontrar el mayor y el menor
+    let mayor = Numeros[0], menor = Numeros[0];
+    let posMayor = 0, posMenor = 0;
+
+    for (let i = 1; i < Numeros.length; i++) {
+      if (Numeros[i] > mayor) {
+        mayor = Numeros[i];
+        posMayor = i;
+      }
+      if (Numeros[i] < menor) {
+        menor = Numeros[i];
+        posMenor = i;
+      }
+    }
+
+    console.log(`El número mayor es ${mayor}, en la posición ${posMayor}`);
+    console.log(`El número menor es ${menor}, en la posición ${posMenor}`);
+
+    // 5. Eliminar el mayor y menor del array
+    Numeros.splice(posMayor, 1);
+    // Si el menor estaba después del mayor, su posición cambia una vez eliminado el mayor
+    if (posMenor > posMayor) posMenor--;
+    Numeros.splice(posMenor, 1);
+
+    console.log("Array después de eliminar mayor y menor:");
+    console.log(Numeros);
+
+    // 6. Crear array Raíces con potencias sucesivas
+    let Raices = [];
+    for (let i = 0; i < Numeros.length; i++) {
+      let potencia = i + 2; // raíz cuadrada, cúbica, cuarta...
+      Raices.push(Math.pow(Numeros[i], 1 / potencia));
+    }
+
+    // 7. Añadir el valor 1 al principio del array Raíces
+    Raices.unshift(1);
+
+    console.log("Array Raíces:");
+    console.log(Raices);
+
+    // 8. Añadir al array Números los elementos de Raíces mayores que 1
+    for (let i = 0; i < Raices.length; i++) {
+      if (Raices[i] > 1) {
+        Numeros.push(+Raices[i].toFixed(2));
+      }
+    }
+
+    // 9. Ordenar el array Números e imprimir
+    Numeros.sort((a, b) => a - b);
+    console.log("Array Números final, ordenado:");
+    console.log(Numeros);
+
+    // También mostramos en la página
+    document.write("<h2>Consulta la consola para ver los resultados de los ejercicios.</h2>");
+  </script>
+</body>
+</html>

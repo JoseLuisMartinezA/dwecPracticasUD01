@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuario del Email</title>
+</head>
+<body>
+  <script>
+    // Solicitamos el correo
+    const correo = prompt("Introduce tu correo electrónico:").trim();
+
+    // Obtenemos el nombre de usuario (antes del @)
+    const usuario = correo.split("@")[0];
+
+    // Mostramos el resultado
+    document.write(`<p>Tu nombre de usuario es: <strong>${usuario}</strong></p>`);
+  </script>
+</body>
+</html>

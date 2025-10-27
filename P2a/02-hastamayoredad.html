@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Edad</title>
+</head>
+<body>
+  <script>
+    let edad;
+
+    // Seguimos pidiendo hasta que la edad sea 18 o más
+    do {
+      edad = prompt("Introduce tu edad:");
+      edad = Number(edad);
+    } while (isNaN(edad) || edad < 18);
+
+    // Mostramos contenido si es mayor o igual a 18
+    document.body.innerHTML = "<h1>¡Bienvenido! Ya eres mayor de edad.</h1>";
+  </script>
+</body>
+</html>
